@@ -1,0 +1,6 @@
+{
+  "scriptId": "REPLACE_WITH_DEV_SCRIPT_ID",
+  "projectId": "REPLACE_WITH_STANDARD_CLOUD_PROJECT_ID",
+  "parentId": "REPLACE_WITH_DEV_SPREADSHEET_ID",
+  "rootDir": "."
+}

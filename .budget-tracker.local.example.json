@@ -1,0 +1,9 @@
+{
+  "environment": "DEV",
+  "claspUser": "budget-tracker-dev",
+  "expectedGoogleAccount": "REPLACE_WITH_GOOGLE_ACCOUNT_EMAIL",
+  "devScriptId": "REPLACE_WITH_DEV_SCRIPT_ID",
+  "devProjectId": "REPLACE_WITH_STANDARD_CLOUD_PROJECT_ID",
+  "devSpreadsheetId": "REPLACE_WITH_DEV_SPREADSHEET_ID",
+  "productionSpreadsheetId": "REPLACE_WITH_PRODUCTION_SPREADSHEET_ID"
+}

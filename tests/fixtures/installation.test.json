@@ -1,0 +1,709 @@
+{
+  "destinationWorkbook": "Sample Workbook",
+  "accounts": [
+    {
+      "accountId": "alpha",
+      "destinationTab": "Alpha"
+    },
+    {
+      "accountId": "beta_skyline",
+      "destinationTab": "Beta Skyline"
+    },
+    {
+      "accountId": "gamma_depot",
+      "destinationTab": "Gamma Depot",
+      "ledgerTitle": "Gamma Depot CC"
+    },
+    {
+      "accountId": "delta",
+      "destinationTab": "Delta"
+    },
+    {
+      "accountId": "delta_cc",
+      "destinationTab": "Delta CC"
+    },
+    {
+      "accountId": "wallet",
+      "destinationTab": "Wallet CC"
+    },
+    {
+      "accountId": "northbank_coin_plus",
+      "destinationTab": "Northbank Coin+"
+    },
+    {
+      "accountId": "northbank_checking",
+      "destinationTab": "NorthBank Checking"
+    },
+    {
+      "accountId": "northbank_grocer",
+      "destinationTab": "NorthBank Grocer"
+    },
+    {
+      "accountId": "northbank_shade",
+      "destinationTab": "NorthBank Shade CC"
+    }
+  ],
+  "sourceFormats": [
+    {
+      "sourceFormatId": "alpha",
+      "accountId": "alpha",
+      "formatDescription": "Alpha Bank transaction CSV",
+      "acceptedHeaders": [
+        [
+          "Posted Date",
+          "Reference Number",
+          "Payee",
+          "Address",
+          "Amount"
+        ]
+      ],
+      "mapping": {
+        "Posted Date": "posted_date",
+        "Reference Number": "reference_id",
+        "Payee": "payee",
+        "Address": "address",
+        "Amount": "amount"
+      },
+      "dataThroughField": "posted_date",
+      "strongIdFields": [
+        "reference_id"
+      ],
+      "mediumIdPattern": null,
+      "weakFields": [
+        "posted_date",
+        "amount",
+        "payee",
+        "address"
+      ],
+      "headerAliases": {},
+      "payloadFields": null,
+      "prohibitedFields": [],
+      "trailingRowPolicy": null,
+      "trailingRowStartPattern": null,
+      "version": "1"
+    },
+    {
+      "sourceFormatId": "beta_skyline",
+      "accountId": "beta_skyline",
+      "formatDescription": "Beta Skyline activity CSV",
+      "acceptedHeaders": [
+        [
+          "Transaction Date",
+          "Post Date",
+          "Description",
+          "Category",
+          "Type",
+          "Amount",
+          "Memo"
+        ]
+      ],
+      "mapping": {
+        "Transaction Date": "transaction_date",
+        "Post Date": "posted_date",
+        "Description": "description",
+        "Category": "category",
+        "Type": "transaction_type",
+        "Amount": "amount",
+        "Memo": "memo"
+      },
+      "dataThroughField": "posted_date",
+      "strongIdFields": [],
+      "mediumIdPattern": null,
+      "weakFields": [
+        "transaction_date",
+        "posted_date",
+        "amount",
+        "description",
+        "transaction_type",
+        "memo",
+        "category"
+      ],
+      "headerAliases": {},
+      "payloadFields": null,
+      "prohibitedFields": [],
+      "trailingRowPolicy": null,
+      "trailingRowStartPattern": null,
+      "version": "1"
+    },
+    {
+      "sourceFormatId": "gamma_depot",
+      "accountId": "gamma_depot",
+      "formatDescription": "Gamma Depot statement CSV",
+      "acceptedHeaders": [
+        [
+          "Status",
+          "Date",
+          "Description",
+          "Debit",
+          "Credit",
+          "Member Name"
+        ]
+      ],
+      "mapping": {
+        "Status": "status",
+        "Date": "transaction_date",
+        "Description": "description",
+        "Debit": "debit",
+        "Credit": "credit",
+        "Member Name": "account_holder"
+      },
+      "dataThroughField": "transaction_date",
+      "strongIdFields": [],
+      "mediumIdPattern": null,
+      "weakFields": [
+        "transaction_date",
+        "description",
+        "debit",
+        "credit",
+        "account_holder"
+      ],
+      "headerAliases": {},
+      "payloadFields": null,
+      "prohibitedFields": [],
+      "trailingRowPolicy": null,
+      "trailingRowStartPattern": null,
+      "version": "1"
+    },
+    {
+      "sourceFormatId": "delta",
+      "accountId": "delta",
+      "formatDescription": "Delta account history CSV",
+      "acceptedHeaders": [
+        [
+          "Run Date",
+          "Account",
+          "Account Number",
+          "Action",
+          "Symbol",
+          "Description",
+          "Type",
+          "Price ($)",
+          "Quantity",
+          "Commission ($)",
+          "Fees ($)",
+          "Accrued Interest ($)",
+          "Amount ($)",
+          "Settlement Date"
+        ],
+        [
+          "Run Date",
+          "Account",
+          "Account Number",
+          "Action",
+          "Symbol",
+          "Description",
+          "Type",
+          "Quantity",
+          "Price ($)",
+          "Commission ($)",
+          "Fees ($)",
+          "Accrued Interest ($)",
+          "Amount ($)",
+          "Settlement Date"
+        ],
+        [
+          "Date",
+          "Account",
+          "Account Number",
+          "Action",
+          "Symbol",
+          "Description",
+          "Type",
+          "Price ($)",
+          "Quantity",
+          "Commission ($)",
+          "Fees ($)",
+          "Accrued Interest ($)",
+          "Amount ($)",
+          "Settlement Date"
+        ],
+        [
+          "Date",
+          "Account",
+          "Account Number",
+          "Action",
+          "Symbol",
+          "Description",
+          "Type",
+          "Quantity",
+          "Price ($)",
+          "Commission ($)",
+          "Fees ($)",
+          "Accrued Interest ($)",
+          "Amount ($)",
+          "Settlement Date"
+        ]
+      ],
+      "mapping": {
+        "Run Date": "transaction_date",
+        "Account": "account_name",
+        "Account Number": "account_last4",
+        "Action": "action",
+        "Symbol": "symbol",
+        "Description": "security_description",
+        "Type": "asset_type",
+        "Quantity": "quantity",
+        "Price ($)": "price",
+        "Commission ($)": "commission",
+        "Fees ($)": "fees",
+        "Accrued Interest ($)": "accrued_interest",
+        "Amount ($)": "amount",
+        "Settlement Date": "settlement_date"
+      },
+      "dataThroughField": "transaction_date",
+      "strongIdFields": [],
+      "mediumIdPattern": null,
+      "weakFields": [
+        "account_name",
+        "account_last4",
+        "transaction_date",
+        "settlement_date",
+        "action",
+        "symbol",
+        "quantity",
+        "price",
+        "amount",
+        "security_description",
+        "asset_type"
+      ],
+      "headerAliases": {
+        "Run Date": [
+          "Date"
+        ]
+      },
+      "payloadFields": null,
+      "prohibitedFields": [
+        "Account Number"
+      ],
+      "trailingRowPolicy": "IGNORE_NON_TABULAR_TRAILER",
+      "trailingRowStartPattern": "^The data and information in this spreadsheet is provided to",
+      "version": "1"
+    },
+    {
+      "sourceFormatId": "delta_cc",
+      "accountId": "delta_cc",
+      "formatDescription": "Delta credit-card five-column CSV",
+      "acceptedHeaders": [
+        [
+          "Date",
+          "Transaction",
+          "Name",
+          "Memo",
+          "Amount"
+        ]
+      ],
+      "mapping": {
+        "Date": "transaction_date",
+        "Transaction": "transaction_type",
+        "Name": "description",
+        "Memo": "memo",
+        "Amount": "amount"
+      },
+      "dataThroughField": "transaction_date",
+      "strongIdFields": [],
+      "mediumIdPattern": "^\\s*\\d{23}(?=\\s*;)",
+      "weakFields": [
+        "transaction_date",
+        "transaction_type",
+        "description",
+        "memo",
+        "amount"
+      ],
+      "headerAliases": {},
+      "payloadFields": null,
+      "prohibitedFields": [],
+      "trailingRowPolicy": null,
+      "trailingRowStartPattern": null,
+      "version": "1"
+    },
+    {
+      "sourceFormatId": "wallet_4",
+      "accountId": "wallet",
+      "formatDescription": "Wallet four-column transaction CSV",
+      "acceptedHeaders": [
+        [
+          "date",
+          "id",
+          "amount",
+          "description"
+        ]
+      ],
+      "mapping": {
+        "date": "transaction_date",
+        "id": "transaction_id",
+        "amount": "amount",
+        "description": "counterparty"
+      },
+      "dataThroughField": "transaction_date",
+      "strongIdFields": [
+        "transaction_id"
+      ],
+      "mediumIdPattern": null,
+      "weakFields": [
+        "transaction_date",
+        "transaction_id",
+        "amount",
+        "counterparty"
+      ],
+      "headerAliases": {},
+      "payloadFields": null,
+      "prohibitedFields": [],
+      "trailingRowPolicy": null,
+      "trailingRowStartPattern": null,
+      "version": "4-column",
+      "destinationHeaders": {
+        "transaction_date": "Date",
+        "transaction_id": "Transaction ID",
+        "amount": "Amount",
+        "counterparty": "Name"
+      }
+    },
+    {
+      "sourceFormatId": "wallet_15",
+      "accountId": "wallet",
+      "formatDescription": "Wallet legacy fifteen-column CSV",
+      "acceptedHeaders": [
+        [
+          "Date",
+          "Time",
+          "TimeZone",
+          "Name",
+          "Type",
+          "Status",
+          "Currency",
+          "Amount",
+          "Fees",
+          "Total",
+          "Exchange Rate",
+          "Receipt ID",
+          "Balance",
+          "Transaction ID",
+          "Item Title"
+        ]
+      ],
+      "mapping": {
+        "Date": "transaction_date",
+        "Time": "time",
+        "TimeZone": "time_zone",
+        "Name": "counterparty",
+        "Type": "transaction_type",
+        "Status": "status",
+        "Currency": "currency",
+        "Amount": "amount",
+        "Fees": "fees",
+        "Total": "total",
+        "Exchange Rate": "exchange_rate",
+        "Receipt ID": "receipt_id",
+        "Balance": "balance",
+        "Transaction ID": "transaction_id",
+        "Item Title": "item_title"
+      },
+      "dataThroughField": "transaction_date",
+      "strongIdFields": [
+        "transaction_id",
+        "status",
+        "transaction_type",
+        "time"
+      ],
+      "mediumIdPattern": null,
+      "weakFields": [
+        "transaction_date",
+        "time",
+        "transaction_id",
+        "status",
+        "transaction_type",
+        "amount",
+        "counterparty"
+      ],
+      "headerAliases": {},
+      "payloadFields": null,
+      "prohibitedFields": [],
+      "trailingRowPolicy": null,
+      "trailingRowStartPattern": null,
+      "version": "15-column",
+      "destinationHeaders": {
+        "transaction_date": "Date",
+        "transaction_id": "Transaction ID",
+        "description": "Description",
+        "amount": "Amount"
+      }
+    },
+    {
+      "sourceFormatId": "northbank_coin_plus",
+      "accountId": "northbank_coin_plus",
+      "formatDescription": "North Bank Coin+ five-column CSV",
+      "acceptedHeaders": [
+        [
+          "Date",
+          "Transaction",
+          "Name",
+          "Memo",
+          "Amount"
+        ]
+      ],
+      "mapping": {
+        "Date": "transaction_date",
+        "Transaction": "transaction_type",
+        "Name": "description",
+        "Memo": "memo",
+        "Amount": "amount"
+      },
+      "dataThroughField": "transaction_date",
+      "strongIdFields": [],
+      "mediumIdPattern": "^\\s*\\d{23}(?=\\s*;)",
+      "weakFields": [
+        "transaction_date",
+        "transaction_type",
+        "description",
+        "memo",
+        "amount"
+      ],
+      "headerAliases": {},
+      "payloadFields": null,
+      "prohibitedFields": [],
+      "trailingRowPolicy": null,
+      "trailingRowStartPattern": null,
+      "version": "1"
+    },
+    {
+      "sourceFormatId": "northbank_checking",
+      "accountId": "northbank_checking",
+      "formatDescription": "North Bank checking five-column CSV",
+      "acceptedHeaders": [
+        [
+          "Date",
+          "Transaction",
+          "Name",
+          "Memo",
+          "Amount"
+        ]
+      ],
+      "mapping": {
+        "Date": "transaction_date",
+        "Transaction": "transaction_type",
+        "Name": "description",
+        "Memo": "memo",
+        "Amount": "amount"
+      },
+      "dataThroughField": "transaction_date",
+      "strongIdFields": [],
+      "mediumIdPattern": "^\\s*\\d{23}(?=\\s*;)",
+      "weakFields": [
+        "transaction_date",
+        "transaction_type",
+        "description",
+        "memo",
+        "amount"
+      ],
+      "headerAliases": {},
+      "payloadFields": null,
+      "prohibitedFields": [],
+      "trailingRowPolicy": null,
+      "trailingRowStartPattern": null,
+      "version": "1"
+    },
+    {
+      "sourceFormatId": "northbank_grocer",
+      "accountId": "northbank_grocer",
+      "formatDescription": "North Bank Grocer five-column CSV",
+      "acceptedHeaders": [
+        [
+          "Date",
+          "Transaction",
+          "Name",
+          "Memo",
+          "Amount"
+        ]
+      ],
+      "mapping": {
+        "Date": "transaction_date",
+        "Transaction": "transaction_type",
+        "Name": "description",
+        "Memo": "memo",
+        "Amount": "amount"
+      },
+      "dataThroughField": "transaction_date",
+      "strongIdFields": [],
+      "mediumIdPattern": "^\\s*\\d{23}(?=\\s*;)",
+      "weakFields": [
+        "transaction_date",
+        "transaction_type",
+        "description",
+        "memo",
+        "amount"
+      ],
+      "headerAliases": {},
+      "payloadFields": null,
+      "prohibitedFields": [],
+      "trailingRowPolicy": null,
+      "trailingRowStartPattern": null,
+      "version": "1"
+    },
+    {
+      "sourceFormatId": "northbank_shade",
+      "accountId": "northbank_shade",
+      "formatDescription": "North Bank Shade five-column CSV",
+      "acceptedHeaders": [
+        [
+          "Date",
+          "Transaction",
+          "Name",
+          "Memo",
+          "Amount"
+        ]
+      ],
+      "mapping": {
+        "Date": "transaction_date",
+        "Transaction": "transaction_type",
+        "Name": "description",
+        "Memo": "memo",
+        "Amount": "amount"
+      },
+      "dataThroughField": "transaction_date",
+      "strongIdFields": [],
+      "mediumIdPattern": "^\\s*\\d{23}(?=\\s*;)",
+      "weakFields": [
+        "transaction_date",
+        "transaction_type",
+        "description",
+        "memo",
+        "amount"
+      ],
+      "headerAliases": {},
+      "payloadFields": null,
+      "prohibitedFields": [],
+      "trailingRowPolicy": null,
+      "trailingRowStartPattern": null,
+      "version": "1"
+    }
+  ],
+  "detectionRules": [
+    {
+      "sourceFormatId": "alpha",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "alpha",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "alpha",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "alphabank",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "beta_skyline",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "beta",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "beta_skyline",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "skyline",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "gamma_depot",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "gamma",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "gamma_depot",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "depot",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "delta",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "delta",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "delta_cc",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "delta_cc",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "delta_cc",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "delta-cc",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "delta_cc",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "delta cc",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "delta_cc",
+      "evidenceType": "ACCOUNT_LAST4",
+      "evidenceValue": "0001",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "wallet_4",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "-transactions",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "wallet_15",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "wallet",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "northbank_coin_plus",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "coin+",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "northbank_coin_plus",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "coinplus",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "northbank_coin_plus",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "coin_plus",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "northbank_checking",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "checking",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "northbank_grocer",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "grocer",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "northbank_shade",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "shade",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "northbank_shade",
+      "evidenceType": "ACCOUNT_LAST4",
+      "evidenceValue": "0002",
+      "enabled": true
+    },
+    {
+      "sourceFormatId": "wallet_4",
+      "evidenceType": "FILENAME_CONTAINS",
+      "evidenceValue": "wallet",
+      "enabled": false,
+      "legacyMigrationSkip": true
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "description": "Structural shape of working DEV project sheets (exported 2026-09-26). Headers, titles, column positions, and native-table ranges only; no cell values, identifiers, links, or financial data.",
+  "projectSheets": [
+    {
+      "name": "_Budget Tracker Config",
+      "managed": true,
+      "formulas": false,
+      "tables": [
+        { "title": "[Accounts]", "startColumn": "A", "titleRow": 1, "headerRow": 3, "bodyRows": 10, "nativeName": "Accounts",
+          "headers": ["Account ID", "Destination Workbook", "Destination Tab", "Enabled"] },
+        { "title": "[Source Formats]", "startColumn": "G", "titleRow": 1, "headerRow": 3, "bodyRows": 11, "nativeName": "Source_Formats",
+          "headers": ["Source Format ID", "Account ID", "Format Description", "Data Through Field", "Identity Strategy", "Enabled"] },
+        { "title": "[Detection Rules]", "startColumn": "O", "titleRow": 1, "headerRow": 3, "bodyRows": 18, "nativeName": "Detection_Rules",
+          "headers": ["Source Format ID", "Evidence Type", "Evidence Value", "Enabled"] },
+        { "title": "Column Guide", "startColumn": "U", "titleRow": 1, "headerRow": 3, "bodyRows": 4, "nativeName": "Column_Guide",
+          "headers": ["Column", "Purpose"] }
+      ]
+    },
+    {
+      "name": "_Budget Tracker",
+      "managed": true,
+      "formulas": false,
+      "reportArea": { "startColumn": "A", "endColumn": "F", "firstCell": "Budget Tracker — DEV", "lastRow": 52 },
+      "tables": [
+        { "title": "Action history", "startColumn": "G", "titleRow": 1, "headerRow": 3, "bodyRows": 29, "nativeName": "Action_history",
+          "headers": ["Time", "Action", "Outcome", "Summary", "Next Action", "Backup"] },
+        { "title": "Import review cases", "startColumn": "N", "titleRow": 1, "headerRow": 3, "bodyRows": 18, "nativeName": "Import_review_cases",
+          "headers": ["Case Key", "Detected At", "Ledger", "Source Format", "Reason", "Existing Row", "Source File", "Source Row", "Existing Values", "Incoming Values", "Identity Basis", "Next Action", "State"] },
+        { "title": "Audit log", "startColumn": "AB", "titleRow": 1, "headerRow": 3, "bodyRows": 19, "nativeName": null,
+          "headers": ["Timestamp", "Operation", "Drive File ID", "File Hash", "Account ID", "Source Format", "Destination Tab", "New", "Duplicate", "Conflict", "Status", "Reason"] }
+      ]
+    },
+    {
+      "name": "_Budget Tracker Duplicates",
+      "managed": true,
+      "formulas": false,
+      "tables": [
+        { "title": "Kept duplicate candidates", "startColumn": "A", "titleRow": 1, "headerRow": 3, "bodyRows": 1, "blankBody": true, "nativeName": "Kept_duplicate_candidates",
+          "headers": ["Import Date", "Import Source Path", "Destination Sheet", "Destination Table", "Source Row", "Existing Row", "Differing Values",
+            "posted_date", "reference_id", "payee", "address", "amount", "transaction_date", "description", "category", "transaction_type", "memo", "status",
+            "debit", "credit", "account_holder", "account_name", "account_last4", "action", "symbol", "security_description", "asset_type", "quantity", "price",
+            "commission", "fees", "accrued_interest", "settlement_date", "transaction_id", "counterparty", "time", "time_zone", "currency", "total",
+            "exchange_rate", "receipt_id", "balance", "item_title"] }
+      ]
+    }
+  ],
+  "ledgers": {
+    "titleRow": 1,
+    "headerRow": 2,
+    "headersFrom": "src/Schema.gs business headers plus audit fields",
+    "nativeNames": "arbitrary; identity is sheet + header position + schema",
+    "sheets": ["Alpha", "Beta Skyline", "Gamma Depot", "Delta", "Delta CC", "Wallet CC", "Northbank Coin+", "NorthBank Checking", "NorthBank Grocer", "NorthBank Shade CC"]
+  },
+  "unrelatedSheets": ["Budget", "Summary"],
+  "canonicalTarget": {
+    "_Budget Tracker Config": { "accounts": "A", "sourceFormats": "G", "rules": "O", "guide": "U" },
+    "_Budget Tracker": { "history": "G", "review": "N", "log": "AB" },
+    "_Budget Tracker Duplicates": { "duplicates": "A" },
+    "layout": { "titleRow": 1, "spacerRow": 2, "headerRow": 3 }
+  }
+}

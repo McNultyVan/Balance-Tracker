@@ -1,0 +1,28 @@
+{
+  "destinationWorkbook": "Sample Workbook",
+  "accounts": [
+    { "accountId": "sample_account", "destinationTab": "Sample Ledger" }
+  ],
+  "sourceFormats": [
+    {
+      "sourceFormatId": "sample_csv",
+      "accountId": "sample_account",
+      "formatDescription": "Example transaction CSV",
+      "acceptedHeaders": [["Date", "Reference", "Description", "Amount"]],
+      "mapping": { "Date": "transaction_date", "Reference": "reference_id", "Description": "description", "Amount": "amount" },
+      "dataThroughField": "transaction_date",
+      "strongIdFields": ["reference_id"],
+      "mediumIdPattern": null,
+      "weakFields": ["transaction_date", "description", "amount"],
+      "headerAliases": {},
+      "payloadFields": null,
+      "prohibitedFields": [],
+      "trailingRowPolicy": null,
+      "trailingRowStartPattern": null,
+      "version": "1"
+    }
+  ],
+  "detectionRules": [
+    { "sourceFormatId": "sample_csv", "evidenceType": "FILENAME_CONTAINS", "evidenceValue": "sample", "enabled": true }
+  ]
+}

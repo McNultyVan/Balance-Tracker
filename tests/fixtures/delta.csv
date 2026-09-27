@@ -1,0 +1,4 @@
+Run Date,Account,Account Number,Action,Symbol,Description,Type,Price ($),Quantity,Commission ($),Fees ($),Accrued Interest ($),Amount ($),Settlement Date
+04/01/2026,SAMPLE BROKERAGE,1234567890123456,BUY,SAMP,SAMPLE FUND,Cash,10.00,1,0,0,0,-10.00,04/03/2026
+The data and information in this spreadsheet is provided to the SAMPLE customer for informational purposes.
+Additional SAMPLE disclosure text.

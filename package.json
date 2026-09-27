@@ -1,0 +1,27 @@
+{
+  "name": "budget-tracker-apps-script",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "test": "node --test --test-isolation=none",
+    "lint": "eslint src tests scripts eslint.config.js",
+    "check:manifest": "node scripts/validate-project.mjs",
+    "check:privacy": "node scripts/validate-privacy.mjs",
+    "check": "npm run lint && npm test && npm run check:manifest && npm run check:privacy",
+    "clasp:status": "clasp show-file-status",
+    "config:generate": "node scripts/generate-installation-config.mjs",
+    "push:dev": "npm run check && node scripts/push-dev.mjs",
+    "push:dev:manual": "npm run check && node scripts/push-dev.mjs --manual",
+    "push:prod:manual": "node scripts/push-production.mjs",
+    "test:integration": "node scripts/run-integration.mjs",
+    "logs:dev": "clasp --user budget-tracker-dev tail-logs --json"
+  },
+  "devDependencies": {
+    "@google/clasp": "3.4.1",
+    "eslint": "10.10.0"
+  }
+}

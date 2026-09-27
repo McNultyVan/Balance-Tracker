@@ -1,0 +1,52 @@
+# Statement data - never commit real financial data
+tests/*.xlsx
+data/incoming/*
+data/processed/*
+!data/incoming/.gitkeep
+!data/processed/.gitkeep
+
+# Credentials - never commit
+credentials/
+*.json
+!config/*.json
+config/installation.local.json
+src/GeneratedInstallationConfig.gs
+!package.json
+!package-lock.json
+!appsscript.json
+!tests/fixtures/metadata.json
+!tests/fixtures/installation.test.json
+!tests/fixtures/dev-workbook-shape.json
+!tests/fixtures/production-workbook-shape.json
+!.clasp.example.json
+!.budget-tracker.local.example.json
+!.clasp.production.example.json
+!.budget-tracker.production.example.json
+.env
+.clasprc.json
+.clasp.json
+.budget-tracker.local.json
+.clasp.production.json
+.budget-tracker.production.json
+client_secret*.json
+
+# Node / Apps Script development
+node_modules/
+coverage/
+src/GeneratedBuild.gs
+.codex/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# OS
+.DS_Store
+
+# Local run logs - never organized/committed, just a dumping ground
+logs/*
+!logs/.gitkeep

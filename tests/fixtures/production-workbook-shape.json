@@ -1,0 +1,26 @@
+{
+  "description": "Structural shape of the ledger sheets in an untouched production workbook (exported 2026-09-26): each ledger's row-1 header text and its native-table layout, plus unrelated sheet names. Table names are replaced with neutral names; there are no cell values, identifiers, links, or financial data.",
+  "ledgers": [
+    { "name": "Alpha", "headerRow": 1, "table": null,
+      "headers": ["Posted Date", "Reference Number", "Payee", "Address", "Amount"] },
+    { "name": "Beta Skyline", "headerRow": 1, "table": { "nativeName": "Beta_Skyline_CC_table", "trailingBlankRows": 0 },
+      "headers": ["Transaction Date", "Post Date", "Description", "Category", "Type", "Amount", "Memo"] },
+    { "name": "Gamma Depot", "headerRow": 1, "table": { "nativeName": "Gamma_Depot_CC_table", "trailingBlankRows": 3 },
+      "headers": ["Status", "Date", "Description", "Debit", "Credit", "Member Name"] },
+    { "name": "Delta", "headerRow": 1, "table": { "nativeName": "Table1", "trailingBlankRows": 0 },
+      "headers": ["Run Date", "Account", "Account Number", "Action", "Symbol", "Description", "Type", "Quantity", "Price ($)", "Commission ($)", "Fees ($)", "Accrued Interest ($)", "Amount ($)", "Settlement Date"] },
+    { "name": "Delta CC", "headerRow": 1, "table": { "nativeName": "Delta_CC_table", "trailingBlankRows": 3 },
+      "headers": ["Date", "Transaction", "Name", "Memo", "Amount"] },
+    { "name": "Wallet CC", "headerRow": 1, "table": { "nativeName": "Wallet_table", "trailingBlankRows": 3 },
+      "headers": ["Date", "Time", "TimeZone", "Name", "Type", "Status", "Currency", "Amount", "Fees", "Total", "Exchange Rate", "Receipt ID", "Balance", "Transaction ID", "Item Title"] },
+    { "name": "Northbank Coin+", "headerRow": 1, "table": { "nativeName": "North_Bank_Coin_CC_table", "trailingBlankRows": 0 },
+      "headers": ["Date", "Transaction", "Name", "Memo", "Amount"] },
+    { "name": "NorthBank Checking", "headerRow": 1, "table": { "nativeName": "North_Bank_Checking_table", "trailingBlankRows": 3 },
+      "headers": ["Date", "Transaction", "Name", "Memo", "Amount"] },
+    { "name": "NorthBank Grocer", "headerRow": 1, "table": { "nativeName": "North_Bank_Grocer_CC_table", "trailingBlankRows": 3 },
+      "headers": ["Date", "Transaction", "Name", "Memo", "Amount"] },
+    { "name": "NorthBank Shade CC", "headerRow": 1, "table": { "nativeName": "North_Bank_Shade_CC_table", "trailingBlankRows": 0 },
+      "headers": ["Date", "Transaction", "Name", "Memo", "Amount"] }
+  ],
+  "unrelatedSheets": ["_0 Budget1", "_Z Editor", "Planner", "Planner V2", "Vehicle Log", "Delta Positions"]
+}

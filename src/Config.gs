@@ -1,0 +1,30 @@
+BT.Config = Object.freeze({
+  environmentProperty: "ENVIRONMENT",
+  devSpreadsheetIdProperty: "DEV_SPREADSHEET_ID",
+  installationSpreadsheetIdProperty: "INSTALLATION_SPREADSHEET_ID",
+  inboxFolderIdProperty: "INBOX_FOLDER_ID",
+  processedFolderIdProperty: "PROCESSED_FOLDER_ID",
+  rejectedFolderIdProperty: "REJECTED_FOLDER_ID",
+  backupsFolderIdProperty: "BACKUPS_FOLDER_ID",
+  expectedEnvironment: "DEV",
+  productionEnvironment: "PRODUCTION",
+  projectName: "Budget Tracker",
+  statusSheet: "_Budget Tracker",
+  historySheet: "_Budget Tracker History",
+  reviewSheet: "_Budget Tracker Review",
+  duplicateSheet: "_Budget Tracker Duplicates",
+  logSheet: "_Budget Tracker Log",
+  configSheet: "_Budget Tracker Config",
+  approvalProperty: "IMPORT_APPROVAL_TOKEN",
+  approvalPlanProperty: "IMPORT_APPROVAL_PLAN",
+  dataThroughPrefix: "DATA_THROUGH_",
+  backupRetention: 10,
+  historyRetention: 100,
+  dataRetention: 2000,
+  folderNames: Object.freeze({
+    inbox: "Financial Import Inbox",
+    processed: "Financial Import Processed",
+    rejected: "Financial Import Rejected",
+    backups: "Budget Tracker Backups"
+  })
+});
