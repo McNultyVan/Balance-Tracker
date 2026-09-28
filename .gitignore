@@ -1,5 +1,6 @@
 # Statement data - never commit real financial data
 tests/*.xlsx
+workbook/*.source.xlsx
 data/incoming/*
 data/processed/*
 !data/incoming/.gitkeep

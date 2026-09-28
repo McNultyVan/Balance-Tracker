@@ -2,6 +2,8 @@
 
 Budget Tracker is a spreadsheet-bound Google Apps Script application. The Git repository is the source of truth; repository-local `clasp` can synchronize source to the protected DEV project or install it into a separate bound project for another Google spreadsheet.
 
+The [`workbook/`](workbook/) directory contains a sanitized public workbook template exported from the starter layout. It is intentionally data-free; the Apps Script source remains in [`src/`](src/).
+
 Supported imports are limited to the account formats registered in the installation's local config (`config/installation.local.json`, copied from `config/installation.example.json` and never committed); `src/SourceRegistry.gs` loads it generically. A blank spreadsheet or one containing unrelated sheets can be initialized with the bound-clasp procedure in [`docs/INSTALL.md`](docs/INSTALL.md).
 
 Production installation uses separate ignored configuration and performs an upload only. The first confirmed Setup binds the active spreadsheet, provisions project storage, and manages only enabled supported ledgers; unrelated sheets remain outside project scope.
