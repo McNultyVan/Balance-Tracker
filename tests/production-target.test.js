@@ -60,7 +60,7 @@ test("production installer command is upload-only and does not invoke the engine
 
 test("published installation procedure ends at Setup without verification exercises", () => {
   const guide = fs.readFileSync("docs/INSTALL.md", "utf8");
-  const procedure = guide.split("## Installation\n")[1];
+  const procedure = guide.split(/^## /m).find((section) => section.startsWith("Installation\n"));
   assert.ok(procedure, "installation section is required");
   assert.doesNotMatch(procedure, /\btests?\b|health audit|sample data|sample import|first-import|import verification/i);
   assert.match(procedure, /Setup \/ Repair Configuration/);

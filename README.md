@@ -4,9 +4,7 @@ Budget Tracker is a spreadsheet-bound Google Apps Script application. The Git re
 
 The [`workbook/`](workbook/) directory contains a sanitized public workbook template exported from the starter layout. It is intentionally data-free; the Apps Script source remains in [`src/`](src/).
 
-Supported imports are limited to the account formats registered in the installation's local config (`config/installation.local.json`, copied from `config/installation.example.json` and never committed); `src/SourceRegistry.gs` loads it generically. A blank spreadsheet or one containing unrelated sheets can be initialized with the bound-clasp procedure in [`docs/INSTALL.md`](docs/INSTALL.md).
-
-Production installation uses separate ignored configuration and performs an upload only. The first confirmed Setup binds the active spreadsheet, provisions project storage, and manages only enabled supported ledgers; unrelated sheets remain outside project scope.
+[Install Budget Tracker](docs/INSTALL.md) is the operator guide for installing and configuring a separate bound project. Source upload and workbook Setup are separate steps. The first confirmed Setup binds the active spreadsheet, provisions project storage, and adopts recognizable registered ledgers. Missing accounts start disabled, including on a blank spreadsheet. Setup and Import leave unrelated sheets unchanged.
 
 ## Development and evaluation
 
@@ -32,17 +30,17 @@ The tracker separates the replace-on-run **Latest details** table from persisten
 
 ## Routing configuration
 
-**Setup / Repair Configuration** creates a titled, horizontal `_Budget Tracker Config` sheet. Each section has a title, a blank spacer row, and a native-table header. It separates logical financial accounts, supported source/export formats, and individual detection rules. The installation config names the logical destination workbook; each account's destination tab (for example `Sample Ledger`) is a sheet inside that workbook.
+**Setup / Repair Configuration** creates `_Budget Tracker Config` with tables for accounts, source formats, detection rules, the column guide, and header aliases. **Destination Workbook** is a fixed label from the installation config. **Destination Tab** is the editable name of the ledger sheet inside the bound spreadsheet. For a separate bound installation, edit **Destination Tab** or **Enabled** in Accounts, then run Setup again and confirm its preview. Setup can create a missing ledger when its registered account is enabled and can reconcile a supported sheet rename.
 
-Routine edits can enable or disable registered accounts, formats, or rules and add one `ACCOUNT_LAST4` or `FILENAME_CONTAINS` rule per row. An account, format, and rule must all be enabled for that rule to apply. A last-four value can include a dash, such as `11-1`. Destination, format, Data Through, parsing, and identity fields are reference values from the installation config; validation rejects changes to them. Adding a new account entirely through Sheets is future scope.
+Routine edits can enable or disable registered accounts, formats, or rules and add one `ACCOUNT_LAST4` or `FILENAME_CONTAINS` rule per row. An account, format, and rule must all be enabled for that rule to apply. A last-four value can include a dash, such as `11-1`. Header aliases let a registered format recognize renamed CSV headers with the same meaning. Account IDs, format definitions, Data Through fields, mappings, and identity strategy come from the installation config.
 
 Routing uses exact source structure first, account-last-four evidence from CSV account fields, identified memo account values, or filenames when structure is shared, and filename evidence as a fallback. Multiple plausible matches are rejected as `AMBIGUOUS_SOURCE`. One logical account may have several source formats that write to the same destination tab.
 
-## Adding accounts: current boundary
+## Registering a new account
 
-The config sheet exposes account and source-format names, destinations, Data Through fields, identity-strategy descriptions, Enabled switches, and editable detection rules. The names, destinations, and strategy descriptions are validated against the installation config; changing their cells does not change the parser. A new sheet plus config rows alone cannot register a new account.
+Register a new account and its source formats in the git-ignored `config/installation.local.json`, using `config/installation.example.json` as a model. The local config defines the export structure, ledger mapping, identity and freshness fields, privacy exclusions, and default detection rules. New parsing, identity, or privacy behavior requires a code change and synthetic test coverage.
 
-To add an account, add the account, its source format (CSV header signature and aliases, source-to-ledger field mapping, identity fields, freshness field, prohibited fields), and its detection rules to your local installation config; add a synthetic fixture and test for any new parsing behavior. Then run `npm run push:dev` and DEV Setup, which makes a pre-change backup. New parsing, identity, or privacy behavior still needs a code change. Making this entire process editable in Sheets is future scope; it needs a validated mapping schema and migration design before the importer can trust workbook-only definitions.
+Upload the updated source and generated config to the intended project, then run **Setup / Repair Configuration** there. For DEV, use the development workflow above. For a separate bound installation, follow the [operator guide](docs/INSTALL.md) for upload and confirmed Setup, then enable the account and apply Setup again if it starts disabled. Check the Detection Rules table for any required new rules because Setup preserves the existing rule table.
 
 ## Historical implementation
 
